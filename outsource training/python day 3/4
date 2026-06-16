@@ -1,0 +1,27 @@
+class UnderAgeError(Exception):
+    pass
+class invalidageerror(Exception):
+    pass
+class ageverification:
+    def set_age(self,age):
+        if age<0:
+            raise ValueError("age cannot be negative")
+        elif age<18:
+            raise UnderAgeError("under age")
+        elif age>100:
+            raise invalidageerror("invalid age")
+        else:
+            print("valid age")
+
+obj = ageverification()
+try:
+    age= int(input("enter age:"))
+    obj.set_age(age)
+except ValueError as e:
+    print(e)
+except UnderAgeError as e:
+    print(e)
+except invalidageerror as e:
+    print(e)
+finally:
+    print("verification completed")

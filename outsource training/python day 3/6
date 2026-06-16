@@ -1,0 +1,13 @@
+try:
+     with open("report.txt","w") as f:
+         f.write("Rahul -85\n Priya -90\n Rohan -78\n Sneha -92\n Amit -65\n")
+     with open("report.txt", "r") as f:
+         print("Students with marks>80")
+         for line in f:
+             name, marks = line.strip().split("-")
+             if int(marks) > 80:
+                 print(name, marks)
+except FileNotFoundError:
+     print("File not found")
+finally:
+     print("File found successfully")
